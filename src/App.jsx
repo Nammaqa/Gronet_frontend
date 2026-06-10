@@ -39,6 +39,7 @@ function App() {
         <Route path="/my-gronetters" element={<MyGronetters />} />
         <Route path="/groups" element={< MyGroups />} />
         <Route path="/create-group" element={<CreateGroup />} />
+        <Route path="/group-detail/:id" element={<GroupDetails />} />
         <Route path="/group-detail" element={<GroupDetails />} />
         <Route path="/messages" element={<Message />} />
         <Route path="/active-chart" element={<ActiveChart />} />
