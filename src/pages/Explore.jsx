@@ -1,6 +1,8 @@
+import { useState, useEffect } from "react";
 import PageLayout from "../components/layout/PageLayout";
 import ContentWrapper from "../components/layout/ContentWrapper";
 import { EXPLORE_CARDS } from "../data/keywords";
+import { BookmarkIcon } from "../components/Icons";
 
 function SearchBar() {
   return (
@@ -20,13 +22,119 @@ function SearchBar() {
 }
 
 function LargeCard({ card }) {
+  const [bookmarked, setBookmarked] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
+  const [notificationMessage, setNotificationMessage] = useState("");
+
+  useEffect(() => {
+    checkIfSaved();
+  }, [card.id]);
+
+  useEffect(() => {
+    const handleStorageChange = () => {
+      checkIfSaved();
+    };
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, [card.id]);
+
+  const checkIfSaved = () => {
+    try {
+      const savedContent = JSON.parse(localStorage.getItem("savedContent") || "[]");
+      const isSaved = savedContent.some(item => item.id === card.id);
+      setBookmarked(isSaved);
+    } catch (err) {
+      console.error("Error checking saved status:", err);
+    }
+  };
+
+  const handleBookmark = (e) => {
+    e.stopPropagation();
+    try {
+      const savedContent = JSON.parse(localStorage.getItem("savedContent") || "[]");
+      const newBookmarked = !bookmarked;
+
+      if (newBookmarked) {
+        const exists = savedContent.some(item => item.id === card.id);
+        if (!exists) {
+          const newSavedItem = {
+            id: card.id,
+            title: card.title,
+            description: card.description,
+            image: card.image,
+            type: "article",
+            likes: card.engagement || 0,
+            author: {
+              name: card.author.name,
+              avatar: card.author.avatar,
+            },
+            savedAt: new Date().toISOString(),
+          };
+          savedContent.push(newSavedItem);
+          setNotificationMessage("✓ Added to Saved");
+
+          console.log("✅ SAVED ARTICLE");
+          console.log("   Article ID:", card.id);
+          console.log("   Article Title:", card.title);
+        } else {
+          setNotificationMessage("Already saved");
+        }
+      } else {
+        const filtered = savedContent.filter(item => item.id !== card.id);
+        savedContent.length = 0;
+        savedContent.push(...filtered);
+        setNotificationMessage("✓ Removed from Saved");
+
+        console.log("🗑️ REMOVED ARTICLE");
+        console.log("   Article ID:", card.id);
+      }
+
+      localStorage.setItem("savedContent", JSON.stringify(savedContent));
+      setBookmarked(newBookmarked);
+
+      console.log("📌 TOTAL SAVED ITEMS:", savedContent.length);
+
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 2000);
+
+      window.dispatchEvent(new StorageEvent("storage", {
+        key: "savedContent",
+      }));
+    } catch (err) {
+      console.error("Error saving:", err);
+      setNotificationMessage("✗ Error saving");
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 2000);
+    }
+  };
+
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col h-full">
+      {showNotification && (
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 animate-bounce">
+          <div className={`${notificationMessage.includes("✗") ? "bg-red-600" : "bg-black"} text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-2 font-semibold`}>
+            {notificationMessage}
+          </div>
+        </div>
+      )}
+      
       <div className="relative h-52 overflow-hidden">
         <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         <span className={`absolute top-3 left-3 text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase ${card.tagColor}`}>{card.tag}</span>
+        <button
+          onClick={handleBookmark}
+          className={`absolute top-3 right-3 p-2 rounded-lg transition-all flex items-center gap-1 ${
+            bookmarked
+              ? "bg-blue-100 text-blue-600 hover:bg-blue-200"
+              : "bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-600 shadow-sm"
+          }`}
+          title={bookmarked ? "Remove from saved" : "Save"}
+        >
+          <BookmarkIcon className="w-4 h-4" filled={bookmarked} />
+        </button>
       </div>
+      
       <div className="p-5 flex flex-col flex-1">
         <h3 className="text-base font-bold text-gray-900 leading-snug mb-2">{card.title}</h3>
         <p className="text-sm text-gray-500 leading-relaxed flex-1">{card.description}</p>
@@ -48,13 +156,121 @@ function LargeCard({ card }) {
 }
 
 function MediumCard({ card }) {
+  const [bookmarked, setBookmarked] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
+  const [notificationMessage, setNotificationMessage] = useState("");
+
+  useEffect(() => {
+    checkIfSaved();
+  }, [card.id]);
+
+  useEffect(() => {
+    const handleStorageChange = () => {
+      checkIfSaved();
+    };
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, [card.id]);
+
+  const checkIfSaved = () => {
+    try {
+      const savedContent = JSON.parse(localStorage.getItem("savedContent") || "[]");
+      const isSaved = savedContent.some(item => item.id === card.id);
+      setBookmarked(isSaved);
+    } catch (err) {
+      console.error("Error checking saved status:", err);
+    }
+  };
+
+  const handleBookmark = (e) => {
+    e.stopPropagation();
+    try {
+      const savedContent = JSON.parse(localStorage.getItem("savedContent") || "[]");
+      const newBookmarked = !bookmarked;
+
+      if (newBookmarked) {
+        const exists = savedContent.some(item => item.id === card.id);
+        if (!exists) {
+          const newSavedItem = {
+            id: card.id,
+            title: card.title,
+            description: card.description,
+            image: card.image,
+            type: "article",
+            likes: card.engagement || 0,
+            author: {
+              name: card.author.name,
+              avatar: card.author.avatar,
+            },
+            savedAt: new Date().toISOString(),
+          };
+          savedContent.push(newSavedItem);
+          setNotificationMessage("✓ Added to Saved");
+
+          console.log("✅ SAVED ARTICLE");
+          console.log("   Article ID:", card.id);
+          console.log("   Article Title:", card.title);
+        } else {
+          setNotificationMessage("Already saved");
+        }
+      } else {
+        const filtered = savedContent.filter(item => item.id !== card.id);
+        savedContent.length = 0;
+        savedContent.push(...filtered);
+        setNotificationMessage("✓ Removed from Saved");
+
+        console.log("🗑️ REMOVED ARTICLE");
+        console.log("   Article ID:", card.id);
+      }
+
+      localStorage.setItem("savedContent", JSON.stringify(savedContent));
+      setBookmarked(newBookmarked);
+
+      console.log("📌 TOTAL SAVED ITEMS:", savedContent.length);
+
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 2000);
+
+      window.dispatchEvent(new StorageEvent("storage", {
+        key: "savedContent",
+      }));
+    } catch (err) {
+      console.error("Error saving:", err);
+      setNotificationMessage("✗ Error saving");
+      setShowNotification(true);
+      setTimeout(() => setShowNotification(false), 2000);
+    }
+  };
+
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col h-full">
-      {card.image && (
-        <div className="h-36 overflow-hidden">
-          <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col h-full relative">
+      {showNotification && (
+        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 animate-bounce">
+          <div className={`${notificationMessage.includes("✗") ? "bg-red-600" : "bg-black"} text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-2 font-semibold`}>
+            {notificationMessage}
+          </div>
         </div>
       )}
+      
+      <div className="relative">
+        {card.image && (
+          <div className="h-36 overflow-hidden">
+            <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
+          </div>
+        )}
+        <button
+          onClick={handleBookmark}
+          className={`absolute top-3 right-3 p-2 rounded-lg transition-all flex items-center gap-1 ${
+            bookmarked
+              ? "bg-blue-100 text-blue-600 hover:bg-blue-200"
+              : "bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-600 shadow-sm"
+          }`}
+          title={bookmarked ? "Remove from saved" : "Save"}
+        >
+          <BookmarkIcon className="w-4 h-4" filled={bookmarked} />
+        </button>
+      </div>
+      
       <div className="p-5 flex flex-col flex-1">
         <span className={`text-[10px] font-black tracking-widest px-3 py-1 rounded-full uppercase self-start mb-3 ${card.tagColor}`}>{card.tag}</span>
         <h3 className="text-base font-bold text-gray-900 leading-snug mb-2">{card.title}</h3>

@@ -4,7 +4,7 @@ import { HomeIcon, SearchIcon, DiscussionIcon, SettingsIcon } from "../Icons";
 const BOTTOM_NAV = [
   { name: "Home", to: "/home", Icon: HomeIcon },
   { name: "Explore", to: "/explore", Icon: SearchIcon },
-  { name: "Discussion", to: "/article", Icon: DiscussionIcon },
+  { name: "Discussion", to: "/popular-discussions", Icon: DiscussionIcon },
   { name: "Settings", to: "/settings", Icon: SettingsIcon },
 ];
 

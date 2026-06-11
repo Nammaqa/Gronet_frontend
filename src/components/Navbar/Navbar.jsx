@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Dropdown from "./Dropdown";
 import { NAV_ITEMS } from "./navData";
-import { MenuIcon, GridIcon, SearchIcon, ChevronDownIcon } from "../Icons";
+import { MenuIcon, GridIcon, ChevronDownIcon } from "../Icons";
 
 export default function Navbar({ onMenuClick }) {
   const [openMenu, setOpenMenu] = useState(null);
@@ -44,9 +44,6 @@ export default function Navbar({ onMenuClick }) {
 
       {/* Right */}
       <div className="flex items-center gap-4">
-        <button className="p-2 text-gray-400 hover:bg-gray-50 rounded-full transition-colors">
-          <SearchIcon className="w-5 h-5" />
-        </button>
         <div className="w-9 h-9 rounded-full bg-gray-100 border-2 border-white shadow-sm overflow-hidden cursor-pointer">
           <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" alt="User" className="w-full h-full object-cover" />
         </div>

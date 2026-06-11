@@ -28,6 +28,7 @@ export const HeartIcon       = (p) => <Icon name="HeartIcon"       {...p} />;
 export const ShareIcon       = (p) => <Icon name="ShareIcon"       {...p} />;
 export const BookmarkIcon    = (p) => <Icon name="BookmarkIcon"    {...p} />;
 export const ArrowRightIcon  = (p) => <Icon name="ArrowRightIcon"  {...p} />;
+export const ArrowLeftIcon   = (p) => <Icon name="ArrowLeftIcon"   {...p} />;
 export const ChevronDownIcon = (p) => <Icon name="ChevronDownIcon" {...p} />;
 export const SendIcon        = (p) => <Icon name="SendIcon"        {...p} />;
 export const EditIcon        = (p) => <Icon name="EditIcon"        {...p} />;

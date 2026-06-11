@@ -5,7 +5,7 @@ import { HomeIcon, SearchIcon, DiscussionIcon, UserIcon, SettingsIcon, CloseIcon
 const DRAWER_LINKS = [
   { name: "Home", to: "/home", Icon: HomeIcon },
   { name: "Explore", to: "/explore", Icon: SearchIcon },
-  { name: "Discussion", to: "/article", Icon: DiscussionIcon },
+  { name: "Discussion", to: "/popular-discussions", Icon: DiscussionIcon },
   { name: "Profile", to: "/profile", Icon: UserIcon },
   { name: "Settings", to: "/settings", Icon: SettingsIcon },
 ];

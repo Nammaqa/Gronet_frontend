@@ -11,6 +11,8 @@ import ProfilePage from "./pages/ProfilePage";
 import Settings from "./pages/Settings";
 import PopularDiscussions from "./pages/PopularDiscussions";
 import ArticleDetail from "./pages/ArticleDetail";
+import PostDetail from "./pages/PostDetail";
+import DiscussionDetail from "./pages/DiscussionDetail";
 import ComingSoon from "./pages/ComingSoon";
 import CreatePost from "./pages/CreatePost";
 import CreateDiscussion from "./pages/CreateDiscussion";
@@ -25,10 +27,11 @@ function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/settings" element={<Settings />} />
-        <Route path="/discussions" element={<PopularDiscussions />} />
+        <Route path="/popular-discussions" element={<PopularDiscussions />} />
         <Route path="/create-post" element={<CreatePost />} />
         <Route path="/create-discussion" element={<CreateDiscussion />} />
-        <Route path="/article" element={<ArticleDetail />} />
+        <Route path="/post/:id" element={<PostDetail />} />
+        <Route path="/discussion/:id" element={<DiscussionDetail />} />
         <Route path="*" element={<ComingSoon />} />
       </Routes>
     </Router>
