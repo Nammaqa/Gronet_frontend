@@ -21,7 +21,7 @@ export const TOPICS = [
 ];
 
 export const COURSES = [
-  { id: 1, title: "Full-Stack Web Development", instructor: "John Doe", duration: "12 weeks", level: "Intermediate", tags: ["React", "Node.js", "MongoDB"] },
+  { id: 1, title: "Full-Stack Web Development", instructor: "John Doe", duration: "12 weeks", level: "Intermediate", tags: ["React", "Node.js", "MongoDB"] },      
   { id: 2, title: "Advanced React Patterns", instructor: "Jane Smith", duration: "6 weeks", level: "Advanced", tags: ["React", "Design Patterns"] },
   { id: 3, title: "Introduction to Python for Data Science", instructor: "Mike Johnson", duration: "8 weeks", level: "Beginner", tags: ["Python", "Data Science"] },
   { id: 4, title: "UI/UX Design Fundamentals", instructor: "Sarah Wilson", duration: "10 weeks", level: "Beginner", tags: ["Design", "UI", "UX"] },
@@ -51,6 +51,7 @@ export const CURRENT_USER = {
 export const FEED_POSTS = [
   {
     id: 1,
+    type: "post",
     isFeatured: false,
     author: {
       name: "Sarah Jenkins",
@@ -59,12 +60,14 @@ export const FEED_POSTS = [
     },
     title: "The Shift to Multi-Cloud: Lessons from 500 Migrations",
     content: "After analyzing over 500 cloud migration projects across various industries, we've identified key patterns that separate success from failure. The most critical factor isn't technical—it's organizational readiness and a unified data strategy across providers.",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop",
     timestamp: "2 hours ago",
     tag: "@CLOUD ARCHITECTURE",
     engagement: { likes: 24, comments: 12 },
   },
   {
     id: 2,
+    type: "post",
     isFeatured: true,
     title: "Future of Decentralized Identity in Enterprise",
     author: {
@@ -76,6 +79,102 @@ export const FEED_POSTS = [
     hashtags: ["#DigitalIdentity", "#Web3"],
     timestamp: "3 hours ago",
     engagement: { views: 234, comments: 45 },
+  },
+  {
+    id: 3,
+    type: "post",
+    isFeatured: false,
+    author: {
+      name: "Elena Rodriguez",
+      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop",
+      role: "Lead Researcher at AI Lab",
+    },
+    title: "Scaling Machine Learning Models in Production: Real-World Challenges",
+    content: "Moving from prototype to production ML systems requires more than just good algorithms. We discuss infrastructure, monitoring, and the human factors that determine success in real-world deployments.",
+    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop",
+    timestamp: "4 hours ago",
+    tag: "@MACHINE LEARNING",
+    engagement: { likes: 156, comments: 34 },
+  },
+  {
+    id: 4,
+    type: "post",
+    isFeatured: false,
+    author: {
+      name: "David Chen",
+      avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000&auto=format&fit=crop",
+      role: "Cybersecurity Consultant",
+    },
+    title: "Zero Trust Architecture: Beyond the Buzzword",
+    content: "Zero Trust isn't just a security model—it's a fundamental shift in how we think about access control. Learn how Fortune 500 companies are implementing this approach and the lessons they've learned.",
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop",
+    timestamp: "5 hours ago",
+    tag: "@CYBERSECURITY",
+    engagement: { likes: 89, comments: 28 },
+  },
+  {
+    id: 5,
+    type: "post",
+    isFeatured: false,
+    author: {
+      name: "Priya Nair",
+      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1000&auto=format&fit=crop",
+      role: "Product Designer at Figma",
+    },
+    title: "Design Systems at Scale: Lessons from Building Figma's Component Library",
+    content: "Creating a design system that scales across hundreds of products is challenging. We share our approach to component architecture, documentation, and team collaboration that keeps everything in sync.",
+    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800&auto=format&fit=crop",
+    timestamp: "6 hours ago",
+    tag: "@DESIGN SYSTEMS",
+    engagement: { likes: 203, comments: 51 },
+  },
+  {
+    id: 6,
+    type: "post",
+    isFeatured: false,
+    author: {
+      name: "James Okafor",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop",
+      role: "Data Scientist",
+    },
+    title: "From Data to Insights: Building Effective Analytics Pipelines",
+    content: "Raw data is worthless without proper processing. Discover how to build robust analytics pipelines that transform terabytes of data into actionable business intelligence.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    timestamp: "7 hours ago",
+    tag: "@DATA SCIENCE",
+    engagement: { likes: 142, comments: 39 },
+  },
+  {
+    id: 7,
+    type: "post",
+    isFeatured: false,
+    author: {
+      name: "Lena Fischer",
+      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1000&auto=format&fit=crop",
+      role: "Cloud Architect",
+    },
+    title: "Kubernetes in Production: Lessons from Running 10,000+ Containers",
+    content: "Container orchestration at scale requires careful planning and operational discipline. We share battle-tested strategies for managing Kubernetes clusters in production environments.",
+    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
+    timestamp: "8 hours ago",
+    tag: "@DEVOPS",
+    engagement: { likes: 178, comments: 45 },
+  },
+  {
+    id: 8,
+    type: "post",
+    isFeatured: false,
+    author: {
+      name: "Ravi Shankar",
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=1000&auto=format&fit=crop",
+      role: "DevOps Engineer",
+    },
+    title: "Infrastructure as Code: Automating Your Entire Stack",
+    content: "IaC transforms how we manage infrastructure. Learn how to version control your entire cloud setup, reduce manual errors, and enable faster deployments across your organization.",
+    image: "https://images.unsplash.com/photo-1516534775068-bb57e39c8ac0?q=80&w=800&auto=format&fit=crop",
+    timestamp: "9 hours ago",
+    tag: "@INFRASTRUCTURE",
+    engagement: { likes: 95, comments: 22 },
   },
 ];
 
@@ -201,7 +300,7 @@ export const ARTICLE_COMMENTS = [
     name: "Marcus Reid",
     avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop",
     time: "3 hours ago",
-    text: "The Web3 angle is interesting but I wonder if decentralized identity systems are mature enough to support this kind of expertise graph at scale.",
+    text: "The Web3 angle is interesting but I wonder if decentralized identity systems are mature enough to support this kind of expertise graph at scale.",      
     likes: 8,
     replies: [],
   },
@@ -246,186 +345,131 @@ export const PROFILE_POSTS = [
   },
 ];
 
-
-// Gronetters Page Data-----------------------------------------------
-
-export const networkUsers = [
-  {
-    name: "Marcus Thorne",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
-    designation: "Structural Eng."
-  },
-  {
-    name: "Sarah Jenkins",
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
-    designation: "Interior Designer"
-  },
-  {
-    name: "Julian Vane",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
-    designation: "LEED Specialist"
-  },
-  {
-    name: "Anya Patel",
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
-    designation: "Facade Design"
-  },
-  {
-    name: "Tom Henderson",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
-    designation: "Site Manager"
-  },
-  {
-    name: "Maya Garcia",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
-    designation: "Landscape Arch."
-  },
-  {
-    name: "Kevin Lee",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
-    designation: "BIM Coordinator"
-  },
-  {
-    name: "Claire Wong",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
-    designation: "Urban Designer"
-  },
-];
-
-
-
-
-export const Pending = [
+// ── Popular Discussions Page Data ────────────────────────────────
+export const FEATURED_DISCUSSIONS = [
   {
     id: 1,
-    name: "David Chen",
-    img: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=70&h=70&fit=crop",
-    designation: "Senior Research Scientist",
+    type: "discussion",
+    rank: 1,
+    title: "The Future of Decentralized Identity in Enterprise",
+    description: "As regulatory compliance requirements grow stricter, self-sovereign identity solutions are becoming essential for enterprise security frameworks.",
+    category: "Strategy",
+    image: "https://images.unsplash.com/photo-1633356122544-f134324ef6db?q=80&w=800&auto=format&fit=crop",
     time: "2h ago",
-    title: "Practical techniques for optimizing inference on edge devices",
-    desc: "Working on a project where we need to run real-time segmentation on mobile hardware. We've seen significant improvements using quantization-aware training but struggling with some specific latency spikes on older Android chipsets. Anyone have experience with...",
-    likes: 142,
-    comments: 28
+    author: {
+      name: "Marcus Thorne",
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop",
+    },
+    engagement: { comments: 45, views: 234, shares: 12 },
   },
   {
     id: 2,
-    name: "Sarah Miller",
-    img: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=70&h=70&fit=crop",
-    designation: "AI Ethicist",
-    time: "5h ago",
-    title: "New EU AI Act: What it means for developers in this group",
-    desc: "Understanding the implications of new regulations and how developers should prepare...",
-    likes: 389,
-    comments: 104
-  }
-];
-
-// ── My Groups Page Data ───────────────────────────────────────────
-
-export const groups = [
-  {
-    title: "FinTech Innovations",
-    description:
-      "Discussing the future of decentralized finance and enterprise blockchain applications...",
-    members: "1.2k members",
-    tag: "TOP TIER",
-    image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df",
-  },
-  {
-    title: "Agile Architecture",
-    description:
-      "Exploring systems design and organizational scalability for Series B+ technology startups.",
-    members: "854 members",
-    tag: "CURATED",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWNBprRdG6JntNAUrrufIL78QETTGrL0zqBg&s",
-  },
-  {
-    title: "Strategic Operations",
-    description:
-      "Best practices for operational excellence in manufacturing and global supply chain...",
-    members: "3.4k members",
-    image: "https://static.vecteezy.com/system/resources/previews/060/505/540/large_2x/modern-industrial-workspace-with-machinery-and-technology-for-manufacturing-processes-photo.jpeg",
-  },
-  {
-    title: "Cyber Defense Forum",
-    description:
-      "Sharing vulnerability insights and defense strategies for modern enterprise networks.",
-    members: "920 members",
-    image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
-  },
-  {
-    title: "Marketing Intelligence",
-    description:
-      "Data-driven marketing strategies and performance measurement for global brands.",
-    members: "2.1k members",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
-  },
-];
-
-export const createGroup = {
-  image: "https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTo2NmNmOWY2Mjc2NjFhMzc1OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAxNzJhMzEwMzM2ODowMDA2NTAyZjEyYjM0ZjRmEAIYAQ==",
-}
-
-export const banner = {
-  image: "https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTo2ZmVlMTRmMzBjYTc2Yjg2OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAxNzJhMzEwMzM2ODowMDA2NTAyZTc3MGE1OGRmEAIYAQ==",
-}
-
-export const profile = {
-  image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e"
-};
-
-export const DiscussionVisual = {
-  image: "https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTpjZDlkOWU4YjBkODYyY2I0OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAxNzJhMzEwMzM2ODowMDA2NTAyZTkyODRkZTVmEAIYAQ==",
-
-}
-
-export const m1 = {
-  image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=200&h=200&fit=crop",
-}
-
-// message--------------------------
-export const chatData = [
-  {
-    id: 0,
-    name: "Elena Vance",
-    message: "The Q3 strategy reports are ready...",
-    time: "12:45 PM",
-    active: true,
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
-  },
-  {
-    id: 1,
-    name: "Marcus Chen",
-    message: "Did you see the new UI proposal...",
-    time: "Yesterday",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
-  },
-  {
-    id: 2,
-    name: "Sarah Jenkins",
-    message: "I'll send over the meeting invite...",
-    time: "Tue",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+    type: "discussion",
+    rank: 2,
+    title: "Scaling Machine Learning Models in Production: Real-World Challenges",
+    description: "Moving from prototype to production ML systems requires more than just good algorithms. We discuss infrastructure, monitoring, and human factors.",
+    category: "Knowledge",
+    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop",
+    time: "3h ago",
+    author: {
+      name: "Elena Rodriguez",
+      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop",
+    },
+    engagement: { comments: 34, views: 156, shares: 8 },
   },
   {
     id: 3,
-    name: "Julian Rossi",
-    message: "Great job on the presentation!",
-    time: "Mon",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+    type: "discussion",
+    rank: 3,
+    title: "Zero Trust Architecture: Beyond the Buzzword",
+    description: "Zero Trust isn't just a security model—it's a fundamental shift in how we think about access control and network security.",
+    category: "Markets",
+    image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop",
+    time: "4h ago",
+    author: {
+      name: "David Chen",
+      avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop",
+    },
+    engagement: { comments: 28, views: 89, shares: 5 },
+  },
+];
+
+export const DISCUSSIONS_LIST = [
+  {
+    id: 1,
+    type: "discussion",
+    slug: "the-future-of-remote-work",
+    title: "The Future of Remote Work",
+    description: "Remote work has evolved from a temporary solution into a long-term workplace strategy adopted by organizations worldwide.",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+    author: { name: "Sarah Chen", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" },
+    content: "Remote work has evolved from a temporary solution into a long-term workplace strategy adopted by organizations worldwide. Advances in cloud computing, collaboration tools, and digital communication platforms have enabled teams to work effectively regardless of location. While remote work offers flexibility, reduced commuting time, and access to global talent, it also presents challenges such as maintaining team culture, ensuring productivity, and preventing employee burnout. Organizations are now experimenting with hybrid models that combine the benefits of remote and in-office work. As technology continues to improve, remote work is expected to become an integral part of the future workplace.\n\nDiscussion Question: What strategies have helped you stay productive and connected while working remotely?",
+    engagement: { likes: 342, comments: 128, shares: 45 },
+    views: 2850,
+  },
+  {
+    id: 2,
+    type: "discussion",
+    slug: "web3-and-blockchain-opportunities",
+    title: "Web3 and Blockchain Opportunities",
+    description: "Blockchain technology is transforming industries beyond cryptocurrency with DeFi and smart contracts.",
+    image: "https://images.unsplash.com/photo-1639762681033-6461ffad8d80?q=80&w=800&auto=format&fit=crop",
+    author: { name: "James Wilson", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" },
+    content: "Blockchain technology is transforming industries beyond cryptocurrency. From decentralized finance (DeFi) and smart contracts to supply chain management and digital identity verification, blockchain offers innovative solutions for transparency and security. As Web3 continues to grow, professionals with skills in blockchain development, cryptography, and decentralized applications are increasingly in demand. Learning platforms, open-source projects, and industry certifications provide excellent opportunities for entering this exciting field.\n\nDiscussion Question: Which blockchain use case do you believe has the greatest potential for mainstream adoption?",
+    engagement: { likes: 289, comments: 95, shares: 34 },
+    views: 2100,
+  },
+  {
+    id: 3,
+    type: "discussion",
+    slug: "sustainable-tech-solutions",
+    title: "Sustainable Tech Solutions",
+    description: "Technology plays a crucial role in addressing environmental challenges and promoting sustainability.",
+    image: "https://images.unsplash.com/photo-1519452575417-564c1401ecc0?q=80&w=800&auto=format&fit=crop",
+    author: { name: "Emma Davis", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop" },
+    content: "Technology plays a crucial role in addressing environmental challenges and promoting sustainability. Smart energy systems, AI-powered resource optimization, electric vehicles, and green cloud computing are helping organizations reduce their environmental impact. Sustainable technology initiatives not only benefit the environment but also create new business opportunities and improve operational efficiency. As climate concerns continue to rise, innovation in sustainable technology will become increasingly important.\n\nDiscussion Question: How can technology companies balance innovation with environmental responsibility?",
+    engagement: { likes: 267, comments: 112, shares: 28 },
+    views: 1950,
   },
   {
     id: 4,
-    name: "Aria Montgomery",
-    message: "Let's connect next week...",
-    time: "Oct 12",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+    type: "discussion",
+    slug: "building-inclusive-tech-teams",
+    title: "Building Inclusive Tech Teams",
+    description: "Diversity and inclusion are essential for creating innovative and high-performing teams.",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+    author: { name: "Michael Rodriguez", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" },
+    content: "Diversity and inclusion are essential for creating innovative and high-performing teams. Inclusive workplaces encourage collaboration, improve employee satisfaction, and bring diverse perspectives to problem-solving. Organizations can foster inclusivity by implementing fair hiring practices, promoting equal opportunities, encouraging open communication, and supporting employee development. Building a culture where everyone feels valued helps teams achieve stronger outcomes and drive innovation.\n\nDiscussion Question: What initiatives have you seen that successfully promote diversity and inclusion in technology teams?",
+    engagement: { likes: 401, comments: 156, shares: 67 },
+    views: 3200,
   },
   {
     id: 5,
-    name: "Robert Vance",
-    message: "Checking in on the client feedback...",
-    time: "Oct 10",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+    type: "discussion",
+    slug: "ai-ethics-in-practice",
+    title: "AI Ethics in Practice",
+    description: "As artificial intelligence becomes more integrated into business and society, ethical considerations are increasingly important.",
+    image: "https://images.unsplash.com/photo-1677442d019cecf8cbb5cdfcc0b1d1c27eed1b3e?q=80&w=800&auto=format&fit=crop",
+    author: { name: "Lisa Anderson", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" },
+    content: "As artificial intelligence becomes more integrated into business and society, ethical considerations are becoming increasingly important. AI systems must be designed with fairness, transparency, accountability, and privacy in mind. Organizations need to address issues such as algorithmic bias, data protection, and responsible decision-making. Ethical AI practices help build trust among users and ensure that technological advancements benefit society as a whole.\n\nDiscussion Question: What measures should organizations implement to ensure responsible AI development and deployment?",
+    engagement: { likes: 378, comments: 143, shares: 58 },
+    views: 2750,
+  },
+  {
+    id: 6,
+    type: "discussion",
+    slug: "cloud-architecture-patterns",
+    title: "Cloud Architecture Patterns",
+    description: "Modern applications require scalable, secure, and resilient cloud architectures.",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop",
+    author: { name: "David Kim", avatar: "https://images.unsplash.com/photo-1519085360771-9852bc1d3735?q=80&w=200&auto=format&fit=crop" },
+    content: "Modern applications require scalable, secure, and resilient cloud architectures. Patterns such as microservices, serverless computing, event-driven systems, and multi-cloud deployments enable organizations to build flexible and efficient solutions. Selecting the right architecture depends on factors such as application requirements, performance expectations, and budget constraints. Understanding cloud architecture patterns helps developers design systems that can grow and adapt to changing business needs.\n\nDiscussion Question: Which cloud architecture pattern has delivered the best results in your projects, and why?",
+    engagement: { likes: 312, comments: 118, shares: 42 },
+    views: 2400,
   },
 ];
+
+// ── Create Group Asset ──────────────────────────────────────────
+export const createGroupAsset = {
+  image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop",
+};

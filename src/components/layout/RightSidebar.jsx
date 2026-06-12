@@ -5,7 +5,7 @@ export default function RightSidebar() {
   const navigate = useNavigate();
 
   return (
-    <div className="w-[320px] flex flex-col text-left font-['Mada']" style={{ gap: "16px" }}>
+    <div className="w-full flex flex-col text-left font-['Mada']" style={{ gap: "16px" }}>
       {/* Expert Connections Card */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         <h3 className="text-base font-bold text-gray-900 mb-6">Expert Connections</h3>
@@ -29,7 +29,7 @@ export default function RightSidebar() {
 
       {/* FAB — fixed bottom-right, does not affect layout flow */}
       <button
-        onClick={() => navigate("/discussions")}
+        onClick={() => navigate("/create-post")}
         title="Create Post or Discussion"
         className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#191970] hover:bg-[#2563eb] active:scale-95 transition-all shadow-lg flex items-center justify-center z-40"
       >

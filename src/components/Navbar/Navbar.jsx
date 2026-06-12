@@ -4,10 +4,12 @@ import Dropdown from "./Dropdown";
 import { NAV_ITEMS } from "./navData";
 import { MenuIcon, GridIcon, SearchIcon, ChevronDownIcon } from "../Icons";
 import Drawer from "../layout/Drawer";
+import { useUser } from "../../UserContext";
 
 export default function Navbar({ onMenuClick }) {
   const [openMenu, setOpenMenu] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { user } = useUser();
 
   const navigate = useNavigate();
 
@@ -57,7 +59,7 @@ export default function Navbar({ onMenuClick }) {
               <SearchIcon className="w-5 h-5" />
             </button>
             <div className="w-9 h-9 rounded-full bg-gray-100 border-2 border-white shadow-sm overflow-hidden cursor-pointer">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" alt="User" className="w-full h-full object-cover" />
+              <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
             </div>
           </div>
         </div>

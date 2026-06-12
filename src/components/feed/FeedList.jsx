@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import PostCard from "./PostCard";
 import { getPosts } from "../../services/api";
-import { CURRENT_USER } from "../../data/keywords";
+import { useUser } from "../../UserContext";
 
 // Fallback static posts (shown while loading or on error)
 const FALLBACK_POSTS = [
@@ -26,7 +26,7 @@ const FALLBACK_POSTS = [
 // Normalize a raw API post into the shape PostCard expects
 function normalizePost(raw) {
   return {
-    id: raw.id,         // real UUID — required for comments
+    id: raw.id, // real UUID — required for comments
     isFeatured: false,
     author: {
       name: raw.author?.displayName || raw.author?.name || "Unknown",
@@ -35,6 +35,7 @@ function normalizePost(raw) {
     },
     title: raw.title || "",
     content: raw.content || "",
+    image: raw.images && raw.images.length > 0 ? raw.images[0] : null, // Added image field
     timestamp: raw.createdAt
       ? new Date(raw.createdAt).toLocaleDateString("en-US", {
           month: "short",
@@ -51,6 +52,7 @@ function normalizePost(raw) {
 }
 
 export default function FeedList() {
+  const { user } = useUser();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -76,8 +78,8 @@ export default function FeedList() {
       <div className="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-5 flex items-center gap-4">
         <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
           <img
-            src={CURRENT_USER.avatar}
-            alt={CURRENT_USER.name}
+            src={user.avatar}
+            alt={user.name}
             className="w-full h-full object-cover"
           />
         </div>
@@ -123,7 +125,7 @@ export default function FeedList() {
             <PostCard
               key={post.id || idx}
               post={post}
-              currentUser={CURRENT_USER}
+              currentUser={user}
             />
           ))}
         </div>

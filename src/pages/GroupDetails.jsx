@@ -8,7 +8,7 @@ import {
     joinGroup,
     leaveGroup,
 } from "../services/api";
-import { useSave } from "../hooks/useSave";
+import { useSave } from "../hooks/useSaveContent.js";
 import CommentSection from "../components/feed/CommentSection";
 import BottomNav from "../components/layout/BottomNav.jsx";
 

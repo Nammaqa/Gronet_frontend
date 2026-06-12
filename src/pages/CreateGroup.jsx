@@ -1,22 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../services/api";
-import { createGroup } from "../data/keywords.js"
-
-// ----------------------create group-----------------------
-export const GroupCreate = (data) => {
-    return api.post("/groups", data);
-};
-
-// ------------------------------- GET ALL GROUPS----------------------------
-export const getAllGroups = () => {
-    return api.get("/groups");
-};
-
-// ------------------------------------------- GET GROUP BY ID--------------------------------
-export const getGroupById = (id) => {
-    return api.get(`/groups/${id}`);
-};
+import { createGroup } from "../services/api";
+import { createGroupAsset } from "../data/keywords";
 
 const CreateGroup = () => {
 
@@ -60,7 +45,7 @@ const CreateGroup = () => {
 
         setIsLoading(true);
         try {
-            await GroupCreate({
+            await createGroup({
                 name: name.trim(),
                 about: about.trim(),
                 industry: industry,
@@ -261,7 +246,7 @@ const CreateGroup = () => {
                             </div>
 
                             <img
-                                src={createGroup.image}
+                                src={createGroupAsset.image}
                                 alt="team"
                                 className="w-full mt-2.5 rounded-lg"
                             />

@@ -10,9 +10,10 @@ export default function PageLayout({ children }) {
     <div
       className="font-['Mada',sans-serif]"
       style={{
-        minHeight: "100vh",
+        height: "100vh",
         background: "#f5f7fb",
         overflowX: "hidden",
+        overflowY: "hidden",
         display: "flex",
         flexDirection: "column",
       }}
@@ -22,10 +23,15 @@ export default function PageLayout({ children }) {
       {/* Navbar — fixed height at top */}
       <Navbar onMenuClick={() => setIsDrawerOpen(true)} />
 
-      {/* Main content — flex:1 fills all remaining vertical space */}
+      {/* Main content — flex:1 fills all remaining vertical space, overflow hidden */}
       <main
-        style={{ flex: 1, display: "flex", flexDirection: "column" }}
-        className="pb-16 md:pb-0"
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+        }}
+        className="md:pb-0"
       >
         {children}
       </main>

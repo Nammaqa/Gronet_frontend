@@ -153,7 +153,6 @@ export default function Messaging() {
 
     // Fetch conversation list
     useEffect(() => {
-        setConvsLoading(true);
         api.get("/messages/conversations")
             .then((res) => {
                 const list = res?.data || res || [];

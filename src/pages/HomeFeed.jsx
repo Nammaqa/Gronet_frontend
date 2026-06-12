@@ -6,27 +6,62 @@ import PageLayout from "../components/layout/PageLayout";
 export default function HomeFeed() {
   return (
     <PageLayout>
-      {/* Centered container with max-width */}
-      <div className="w-full max-w-[1400px] mx-auto px-6 py-6 font-['Mada',sans-serif]">
-        
+      {/* Main container — full width, no extra padding */}
+      <div
+        className="w-full h-full font-['Mada',sans-serif]"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+        }}
+      >
         {/* 3-column flex layout */}
-        <div className="flex items-start gap-6">
-          
-          {/* Left Sidebar — 260px, hidden on mobile */}
-          <aside className="hidden lg:block w-[260px] flex-shrink-0">
+        <div
+          className="flex items-stretch"
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflow: "hidden",
+            gap: "1.5rem",
+          }}
+        >
+          {/* Left Sidebar — 260px, hidden on mobile, fixed */}
+          <aside
+            className="hidden lg:block flex-shrink-0 overflow-hidden"
+            style={{
+              width: "260px",
+              paddingTop: "1.5rem",
+              paddingLeft: "1.5rem",
+            }}
+          >
             <Sidebar />
           </aside>
 
-          {/* Center Feed — flexible width */}
-          <main className="flex-1 min-w-0 flex flex-col gap-5">
+          {/* Center Feed — flexible width, scrollable only */}
+          <main
+            className="flex-1 min-w-0 flex flex-col"
+            style={{
+              overflowY: "auto",
+              display: "flex",
+              flexDirection: "column",
+              paddingTop: "1.5rem",
+              paddingBottom: "1.5rem",
+            }}
+          >
             <FeedList />
           </main>
 
-          {/* Right Sidebar — 280px, hidden below xl */}
-          <aside className="hidden xl:block w-[280px] flex-shrink-0">
+          {/* Right Sidebar — 280px, hidden below xl, fixed */}
+          <aside
+            className="hidden xl:block flex-shrink-0 overflow-hidden"
+            style={{
+              width: "280px",
+              paddingTop: "1.5rem",
+              paddingRight: "1.5rem",
+            }}
+          >
             <RightSidebar />
           </aside>
-          
         </div>
       </div>
     </PageLayout>
